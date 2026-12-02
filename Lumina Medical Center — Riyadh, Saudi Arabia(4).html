@@ -1,0 +1,1145 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina Medical Center — Riyadh, Saudi Arabia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#050d1a;
+  --bg2:#08142a;
+  --bg3:#0d1f3c;
+  --bg4:#112447;
+  --navy:#0a1628;
+  --gold:#c9a05a;
+  --gold2:#e8c47a;
+  --gold3:#f5d898;
+  --white:#ffffff;
+  --cream:#f0ece4;
+  --cream2:#d8d0c0;
+  --cream3:#a89880;
+  --teal:#1a9e8f;
+  --teal2:#22c4b2;
+  --border:rgba(201,160,90,.13);
+  --border2:rgba(201,160,90,.07);
+  --dis:'Cormorant Garamond',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+  --sh:0 24px 64px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);font-weight:300;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:var(--body)}
+
+/* SCROLL BAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* SCROLL PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--gold2));z-index:400;transition:width .05s}
+
+/* BACK TO TOP */
+#btt{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;border:none;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:50;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+#btt.show{opacity:1;pointer-events:all}
+#btt:hover{transform:translateY(-3px) scale(1.05)}
+
+/* PRELOADER */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 1s .4s,visibility 1s .4s}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-cross{position:relative;width:60px;height:60px}
+.ld-cross::before,.ld-cross::after{content:'';position:absolute;background:linear-gradient(135deg,var(--teal),var(--gold));border-radius:3px;animation:pulse 1.4s ease-in-out infinite}
+.ld-cross::before{width:12px;height:60px;left:50%;transform:translateX(-50%)}
+.ld-cross::after{width:60px;height:12px;top:50%;transform:translateY(-50%);animation-delay:.2s}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.ld-name{font-family:var(--dis);font-size:1.6rem;color:var(--gold);letter-spacing:.35em;font-weight:300}
+.ld-sub{font-size:.55rem;letter-spacing:.5em;text-transform:uppercase;color:var(--cream3)}
+.ld-bar{width:200px;height:1px;background:var(--border);overflow:hidden}
+.ld-bar::after{content:'';display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));animation:ldp 1.6s ease forwards}
+@keyframes ldp{from{width:0}to{width:100%}}
+
+/* MARQUEE */
+.mq-wrap{background:linear-gradient(90deg,var(--teal),var(--bg3),var(--gold),var(--bg3),var(--teal));background-size:400% 100%;animation:mqbg 8s linear infinite;overflow:hidden;padding:.5rem 0}
+@keyframes mqbg{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+.mq-track{display:flex;white-space:nowrap;animation:mq 30s linear infinite}
+.mq-track span{padding:0 2.5rem;font-size:.55rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:500}
+.mq-track .sep{padding:0;opacity:.4;font-size:.45rem}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+header{position:sticky;top:0;z-index:90;transition:.4s}
+header.sc{background:rgba(5,13,26,.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border2);box-shadow:0 4px 40px rgba(0,0,0,.6)}
+.nav-w{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;gap:2rem}
+.logo{display:flex;align-items:center;gap:.9rem}
+.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--teal),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.3rem;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.logo-text{font-family:var(--dis);font-size:1.35rem;font-weight:400;color:var(--white);letter-spacing:.06em;line-height:1}
+.logo-text small{display:block;font-family:var(--body);font-size:.42rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-top:3px}
+nav{display:flex;gap:2rem}
+nav a{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cream3);transition:.2s;position:relative;padding-bottom:3px}
+nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:.3s}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;border:none;padding:.65rem 1.8rem;font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.25s;white-space:nowrap;clip-path:polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px)}
+.nav-cta:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,160,90,.35)}
+.ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer}
+.ham span{width:22px;height:1px;background:var(--cream3);display:block;transition:.3s}
+
+/* MOB NAV */
+.mob{position:fixed;inset:0;background:var(--bg);z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3rem;transform:translateX(100%);transition:transform .5s cubic-bezier(.77,0,.18,1)}
+.mob.open{transform:none}
+.mob a{font-family:var(--dis);font-size:3rem;font-weight:300;color:var(--cream3);transition:.2s}
+.mob a:hover{color:var(--gold)}
+#mobX{position:absolute;top:1.8rem;right:2rem;background:none;border:none;font-size:1.3rem;color:var(--cream3);cursor:pointer;transition:.2s}
+#mobX:hover{color:var(--gold)}
+
+/* SECTION UTILS */
+.sec{padding:8rem 2.5rem}
+.inn{max-width:1400px;margin:0 auto}
+.ey{font-size:.55rem;letter-spacing:.55em;text-transform:uppercase;color:var(--teal2);display:block;margin-bottom:.8rem}
+.h2{font-family:var(--dis);font-size:clamp(2.4rem,4.5vw,4.2rem);font-weight:400;line-height:1.08;color:var(--white)}
+.h2 em{font-style:italic;color:var(--gold2)}
+.aline{width:48px;height:1px;background:linear-gradient(90deg,var(--teal),var(--gold));margin:1rem 0;position:relative}
+.aline::after{content:'';position:absolute;top:-2px;right:0;width:5px;height:5px;background:var(--gold);border-radius:50%}
+.aline.c{margin-inline:auto}
+.aline.c::after{right:-2px}
+.sub{color:var(--cream3);line-height:2;font-size:.88rem;max-width:540px}
+.btn-gold{background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;border:none;padding:.95rem 2.6rem;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.3s;display:inline-block;clip-path:polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px)}
+.btn-gold:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 12px 36px rgba(26,158,143,.35)}
+.btn-out{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.95rem 2.6rem;font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.3s;display:inline-block}
+.btn-out:hover{background:var(--gold);color:var(--bg)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.vis{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-50px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rl.vis{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(50px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rr.vis{opacity:1;transform:none}
+.rs{opacity:0;transform:scale(.9);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rs.vis{opacity:1;transform:none}
+/* staggered children */
+.rv-child{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rv-child.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.rl,.rr,.rs,.rv-child{transition:none;opacity:1;transform:none}}
+
+/* ═══════════════════════════
+   HERO
+═══════════════════════════ */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:#020810}
+.h-slides{position:absolute;inset:0}
+.hsl{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;transition:opacity 2.5s}
+.hsl.on{opacity:1;animation:kbz 16s linear forwards}
+@keyframes kbz{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(110deg,rgba(5,13,26,.95) 0%,rgba(5,13,26,.7) 50%,rgba(5,13,26,.3) 100%)}
+.hero-ov2{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,13,26,1) 0%,transparent 40%)}
+.hero-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 2.5rem 0 min(12vw,180px);z-index:2;max-width:800px}
+.h-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(26,158,143,.12);border:1px solid rgba(26,158,143,.3);padding:.45rem 1.2rem;margin-bottom:2rem;opacity:0;animation:fu .9s .3s forwards}
+.h-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.h-badge span{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--teal2)}
+.h-h1{font-family:var(--dis);font-size:clamp(3.2rem,8vw,8rem);font-weight:300;line-height:1;color:#fff;margin-bottom:1.5rem;opacity:0;animation:fu 1s .5s forwards}
+.h-h1 em{font-style:italic;color:var(--gold2);display:block}
+.h-h1 strong{font-weight:600;display:block;font-size:.85em;color:var(--teal2)}
+.h-p{font-size:1rem;color:rgba(255,255,255,.5);max-width:460px;line-height:2;margin-bottom:2.5rem;opacity:0;animation:fu .9s .7s forwards}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fu .9s .9s forwards}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;display:flex;border-top:1px solid var(--border2);z-index:3}
+.hstat{flex:1;padding:1.6rem 2rem;border-right:1px solid var(--border2);background:rgba(5,13,26,.7);backdrop-filter:blur(10px);transition:.3s}
+.hstat:last-child{border-right:none}
+.hstat:hover{background:rgba(13,31,60,.8)}
+.hstat-n{font-family:var(--dis);font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1}
+.hstat-l{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream3);margin-top:.3rem}
+.hero-scroll{position:absolute;right:3rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:3}
+.hero-scroll .vl{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));animation:bob2 2s ease-in-out infinite}
+.hero-scroll p{font-size:.45rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.2);writing-mode:vertical-rl}
+@keyframes bob2{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
+.hero-dots{position:absolute;left:3rem;bottom:6rem;display:flex;flex-direction:column;gap:.6rem;z-index:3}
+.hd{width:2px;height:28px;background:rgba(255,255,255,.18);cursor:pointer;transition:.3s;position:relative}
+.hd.on{background:linear-gradient(to bottom,var(--teal),var(--gold));height:44px}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ═══════════════════════════
+   TRUST STRIP
+═══════════════════════════ */
+.trust-strip{background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.trust-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.ti{padding:2.8rem 1.5rem;text-align:center;border-right:1px solid var(--border2);transition:.35s;position:relative;overflow:hidden}
+.ti::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--teal),var(--gold));opacity:0;transition:.35s}
+.ti:hover::before{opacity:.06}
+.ti:last-child{border-right:none}
+.ti-ic{font-size:1.8rem;margin-bottom:.7rem;position:relative;z-index:1}
+.ti-name{font-family:var(--dis);font-size:1rem;font-weight:400;color:var(--white);margin-bottom:.2rem;position:relative;z-index:1}
+.ti-desc{font-size:.72rem;color:var(--cream3);line-height:1.6;position:relative;z-index:1}
+
+/* ═══════════════════════════
+   ABOUT
+═══════════════════════════ */
+.about-bg{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:8rem;align-items:center}
+.about-imgs{position:relative}
+.about-main{width:100%;aspect-ratio:4/5;overflow:hidden}
+.about-main img{width:100%;height:100%;transition:transform .8s}
+.about-main:hover img{transform:scale(1.04)}
+.about-float{position:absolute;bottom:-2rem;right:-2rem;width:200px;border:4px solid var(--bg);overflow:hidden}
+.about-float img{width:100%;height:160px}
+.about-badge{position:absolute;top:2rem;left:-2rem;background:linear-gradient(135deg,var(--teal),var(--gold));padding:1.5rem;text-align:center;min-width:110px}
+.about-badge-n{font-family:var(--dis);font-size:2.5rem;font-weight:300;color:#fff;line-height:1}
+.about-badge-l{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.about-checks{display:flex;flex-direction:column;gap:.7rem;margin:2rem 0}
+.ack{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.2rem;background:var(--bg2);border:1px solid var(--border2);transition:.25s}
+.ack:hover{border-color:var(--border);background:var(--bg3)}
+.ack-ic{width:28px;height:28px;background:linear-gradient(135deg,var(--teal),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;border-radius:50%}
+.ack-t{font-size:.82rem;color:var(--cream);font-weight:400}
+
+/* ═══════════════════════════
+   STATS
+═══════════════════════════ */
+.stats-sec{position:relative;overflow:hidden;padding:6rem 2.5rem}
+.stats-bg-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.12) saturate(.5)}
+.stats-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,13,26,.98),rgba(26,158,143,.15),rgba(5,13,26,.98))}
+.stats-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1;gap:1px;background:var(--border2)}
+.stat{background:rgba(5,13,26,.8);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;transition:.3s}
+.stat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--teal),var(--gold));opacity:0;transition:.4s}
+.stat:hover::before{opacity:.08}
+.stat-n{font-family:var(--dis);font-size:4rem;font-weight:300;color:var(--gold);line-height:1;display:block;position:relative;z-index:1}
+.stat-l{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream3);margin-top:.5rem;position:relative;z-index:1}
+.stat-icon{font-size:2.5rem;position:absolute;bottom:1.5rem;right:1.5rem;opacity:.08}
+
+/* ═══════════════════════════
+   SERVICES
+═══════════════════════════ */
+.services-bg{background:var(--bg2)}
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);margin-top:4rem}
+.srv{background:var(--bg3);padding:2.8rem 2rem;position:relative;overflow:hidden;cursor:pointer;transition:.4s;group:true}
+.srv::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;transition:.4s}
+.srv:hover::before{transform:scaleX(1)}
+.srv::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,158,143,.06),rgba(201,160,90,.06));opacity:0;transition:.4s}
+.srv:hover::after{opacity:1}
+.srv:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:1}
+.srv-ic{font-size:2.5rem;margin-bottom:1.2rem;display:block;transition:.3s}
+.srv:hover .srv-ic{transform:scale(1.15)}
+.srv-name{font-family:var(--dis);font-size:1.3rem;font-weight:400;color:var(--white);margin-bottom:.6rem}
+.srv-desc{font-size:.78rem;color:var(--cream3);line-height:1.8;margin-bottom:1.2rem}
+.srv-link{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal2);transition:.2s}
+.srv-link:hover{color:var(--gold)}
+.srv-num{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--dis);font-size:3rem;font-weight:300;color:var(--white);opacity:.04;line-height:1}
+
+/* ═══════════════════════════
+   EXPERIENCE / WHY US
+═══════════════════════════ */
+.why-bg{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:8rem;align-items:center}
+.why-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wi-big{grid-row:span 2;overflow:hidden}
+.wi-big img{width:100%;height:100%;transition:transform .7s}
+.wi-big:hover img{transform:scale(1.04)}
+.wi-sm{overflow:hidden}
+.wi-sm img{width:100%;height:200px;transition:transform .7s}
+.wi-sm:hover img{transform:scale(1.06)}
+.why-feats{display:flex;flex-direction:column;gap:.8rem;margin:2rem 0}
+.wf{display:flex;align-items:flex-start;gap:1.2rem;padding:1.1rem 1.5rem;background:var(--bg2);border:1px solid var(--border2);transition:.3s;position:relative;overflow:hidden}
+.wf::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--teal),var(--gold));transform:scaleY(0);transform-origin:top;transition:.3s}
+.wf:hover::before{transform:scaleY(1)}
+.wf:hover{border-color:var(--border);background:var(--bg3);transform:translateX(4px)}
+.wf-ic{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.wf-t{font-weight:500;font-size:.88rem;color:var(--white);margin-bottom:.2rem}
+.wf-d{font-size:.75rem;color:var(--cream3);line-height:1.7}
+
+/* ═══════════════════════════
+   DOCTORS
+═══════════════════════════ */
+.docs-bg{background:var(--bg3)}
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+.doc-card{background:var(--bg2);border:1px solid var(--border2);overflow:hidden;transition:.4s;position:relative}
+.doc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,158,143,.12),rgba(201,160,90,.12));opacity:0;transition:.3s;z-index:1}
+.doc-card:hover::before{opacity:1}
+.doc-card:hover{transform:translateY(-8px);box-shadow:0 32px 72px rgba(0,0,0,.5);border-color:var(--border)}
+.doc-img{aspect-ratio:3/4;overflow:hidden;position:relative}
+.doc-img img{width:100%;height:100%;transition:transform .7s}
+.doc-card:hover .doc-img img{transform:scale(1.06)}
+.doc-spec{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(5,13,26,.95),transparent);padding:1.5rem 1.2rem .8rem;z-index:2}
+.doc-sp-tag{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;padding:.2rem .7rem;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem}
+.doc-body{padding:1.5rem 1.5rem 2rem;position:relative;z-index:2}
+.doc-name{font-family:var(--dis);font-size:1.2rem;font-weight:400;color:var(--white);margin-bottom:.2rem}
+.doc-role{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.doc-bio{font-size:.75rem;color:var(--cream3);line-height:1.75;margin-top:.6rem}
+.doc-socials{display:flex;gap:.4rem;margin-top:1rem}
+.dsoc{width:30px;height:30px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--cream3);transition:.2s}
+.dsoc:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ═══════════════════════════
+   APPOINTMENT
+═══════════════════════════ */
+.appt-sec{position:relative;overflow:hidden;padding:8rem 2.5rem}
+.appt-bg-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.08)}
+.appt-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,13,26,.98) 0%,rgba(13,31,60,.95) 100%)}
+.appt-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:7rem;align-items:center;position:relative;z-index:1}
+.appt-left p{color:var(--cream3);line-height:2;font-size:.9rem;margin:1.5rem 0 2rem}
+.appt-features{display:flex;flex-direction:column;gap:.6rem}
+.af{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:var(--cream3)}
+.af-dot{width:6px;height:6px;background:linear-gradient(135deg,var(--teal),var(--gold));border-radius:50%;flex-shrink:0}
+.appt-form{background:rgba(13,31,60,.7);border:1px solid var(--border2);padding:3rem;backdrop-filter:blur(10px)}
+.form-title{font-family:var(--dis);font-size:1.6rem;font-weight:400;color:var(--white);margin-bottom:.3rem}
+.form-sub{font-size:.72rem;color:var(--cream3);letter-spacing:.05em;margin-bottom:2rem}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem}
+.fl{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--teal2)}
+.fi{background:rgba(5,13,26,.8);border:1px solid var(--border2);color:var(--cream);font-size:.88rem;font-weight:300;padding:.85rem 1.2rem;outline:none;transition:.25s}
+.fi::placeholder{color:var(--cream3)}
+.fi:focus{border-color:var(--gold);background:var(--bg3)}
+.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.appt-submit{width:100%;background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;border:none;padding:1.1rem;font-size:.7rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s;margin-top:.5rem}
+.appt-submit:hover{opacity:.88;box-shadow:0 12px 36px rgba(26,158,143,.4)}
+.appt-ok{display:none;text-align:center;padding:3rem 1rem;font-family:var(--dis);font-size:1.3rem;color:var(--cream3);font-style:italic}
+
+/* ═══════════════════════════
+   TESTIMONIALS
+═══════════════════════════ */
+.test-bg{background:var(--bg2)}
+.test-slider{position:relative;overflow:hidden;margin-top:4rem}
+.test-track{display:flex;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.test-card{min-width:calc(33.333% - 1rem);margin-right:1.5rem;background:var(--bg3);border:1px solid var(--border2);padding:2.5rem;position:relative;transition:.3s}
+.test-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.test-qs{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--dis);font-size:4rem;color:var(--gold);opacity:.15;line-height:1}
+.test-stars{color:var(--gold);font-size:.9rem;letter-spacing:.1em;margin-bottom:1.2rem}
+.test-text{font-family:var(--dis);font-size:1.08rem;font-style:italic;font-weight:300;color:var(--cream3);line-height:1.9;margin-bottom:1.8rem;padding-left:1rem;border-left:2px solid var(--border)}
+.test-auth{display:flex;align-items:center;gap:1rem}
+.test-av{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--border);flex-shrink:0}
+.test-av img{width:100%;height:100%}
+.test-name{font-weight:500;font-size:.85rem;color:var(--white)}
+.test-src{font-size:.65rem;color:var(--cream3)}
+.test-nav{display:flex;gap:.8rem;margin-top:2.5rem}
+.tnav{width:44px;height:44px;border:1px solid var(--border);background:transparent;color:var(--cream3);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.tnav:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+
+/* ═══════════════════════════
+   FAQ
+═══════════════════════════ */
+.faq-bg{background:var(--bg)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:start;margin-top:4rem}
+.faq-img{position:relative;overflow:hidden}
+.faq-img img{width:100%;aspect-ratio:4/5}
+.faq-img-badge{position:absolute;bottom:2rem;left:2rem;background:rgba(5,13,26,.9);border:1px solid var(--border);padding:1.5rem;backdrop-filter:blur(10px)}
+.fib-n{font-family:var(--dis);font-size:2rem;color:var(--gold);line-height:1}
+.fib-l{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream3);margin-top:.3rem}
+.faq-list{display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:var(--bg2);border:1px solid var(--border2);overflow:hidden;transition:.3s}
+.faq-item.open{border-color:var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.8rem;cursor:pointer;gap:1rem;transition:.2s}
+.faq-q:hover{background:var(--bg3)}
+.faq-qt{font-weight:500;font-size:.88rem;color:var(--cream);line-height:1.4}
+.faq-ic{width:28px;height:28px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--gold);flex-shrink:0;transition:.35s}
+.faq-item.open .faq-ic{transform:rotate(45deg);border-color:var(--gold);background:var(--gold);color:var(--bg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-at{padding:0 1.8rem 1.5rem;font-size:.82rem;color:var(--cream3);line-height:1.9}
+
+/* ═══════════════════════════
+   LOCATION / MAP
+═══════════════════════════ */
+.loc-bg{background:var(--bg3)}
+.loc-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.map-box{background:var(--bg2);border:1px solid var(--border2);overflow:hidden}
+.map-img{width:100%;height:380px;overflow:hidden}
+.map-img img{width:100%;height:100%;transition:transform .7s}
+.map-img:hover img{transform:scale(1.04)}
+.map-info{padding:2rem}
+.loc-items{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.5rem}
+.loc-item{display:flex;align-items:flex-start;gap:1.1rem}
+.loc-ic{width:40px;height:40px;background:linear-gradient(135deg,rgba(26,158,143,.15),rgba(201,160,90,.15));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.loc-lbl{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);margin-bottom:.2rem}
+.loc-val{font-size:.85rem;color:var(--cream3);line-height:1.6}
+.loc-right{display:flex;flex-direction:column;gap:1rem}
+.lc{background:var(--bg2);border:1px solid var(--border2);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.5rem;transition:.3s}
+.lc:hover{border-color:var(--border);background:var(--bg4)}
+.lc-ic{font-size:1.8rem;flex-shrink:0}
+.lc-t{font-weight:500;font-size:.88rem;color:var(--white);margin-bottom:.2rem}
+.lc-d{font-size:.75rem;color:var(--cream3);line-height:1.6}
+
+/* ═══════════════════════════
+   NEWSLETTER / CTA
+═══════════════════════════ */
+.cta-sec{position:relative;overflow:hidden;padding:9rem 2.5rem;text-align:center}
+.cta-bg-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.15)}
+.cta-ov{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(26,158,143,.2) 0%,rgba(5,13,26,.95) 70%)}
+.cta-in{position:relative;z-index:1}
+.cta-h{font-family:var(--dis);font-size:clamp(2.5rem,5.5vw,5.5rem);color:#fff;font-weight:300;line-height:1.1;margin-bottom:1rem}
+.cta-h em{font-style:italic;color:var(--gold2)}
+.cta-p{font-size:.95rem;color:rgba(255,255,255,.4);max-width:420px;margin:0 auto 2.5rem;line-height:2}
+.nl-form{display:flex;gap:0;max-width:500px;margin:2rem auto 0;flex-wrap:wrap}
+.nl-input{flex:1;min-width:200px;padding:1rem 1.4rem;background:rgba(255,255,255,.07);border:1px solid var(--border);font-family:var(--body);font-size:.88rem;color:#fff;outline:none}
+.nl-input::placeholder{color:rgba(255,255,255,.3)}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{background:linear-gradient(135deg,var(--teal),var(--gold));color:#fff;border:none;padding:1rem 2rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.25s;white-space:nowrap}
+.nl-btn:hover{opacity:.88}
+
+/* ═══════════════════════════
+   FOOTER
+═══════════════════════════ */
+footer{background:var(--bg2);border-top:1px solid var(--border2);padding:5rem 2.5rem 0}
+.ft{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid var(--border2)}
+.f-brand{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.f-desc{font-size:.82rem;color:var(--cream3);line-height:1.95;max-width:250px}
+.f-socs{display:flex;gap:.5rem;margin-top:1.6rem}
+.fsoc{width:36px;height:36px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--cream3);transition:.2s}
+.fsoc:hover{border-color:var(--gold);color:var(--gold)}
+.fc-t{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--white);margin-bottom:1.2rem}
+.fc-ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fc-ul a{font-size:.82rem;color:var(--cream3);transition:.2s;display:flex;align-items:center;gap:.5rem}
+.fc-ul a::before{content:'→';font-size:.7rem;color:var(--teal2);opacity:0;transition:.2s;transform:translateX(-5px)}
+.fc-ul a:hover{color:var(--gold);padding-left:.4rem}
+.fc-ul a:hover::before{opacity:1;transform:none}
+.fb{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;font-size:.65rem;letter-spacing:.08em;color:var(--cream3)}
+.fb a{color:var(--teal2);transition:.2s}
+.fb a:hover{color:var(--gold)}
+
+/* ═══════════════════════════
+   RESPONSIVE
+═══════════════════════════ */
+@media(max-width:1200px){
+  .about-grid,.why-grid,.appt-grid,.faq-grid,.loc-grid{grid-template-columns:1fr;gap:4rem}
+  .doc-grid{grid-template-columns:1fr 1fr}
+  .srv-grid{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  nav,.nav-cta{display:none}
+  .ham{display:flex}
+  .doc-grid,.test-card{grid-template-columns:1fr}
+  .srv-grid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{display:none}
+  .hero-scroll,.hero-dots{display:none}
+  .about-float,.about-badge{display:none}
+  .test-card{min-width:100%;margin-right:0}
+  .nl-form{flex-direction:column}
+  .h-h1{font-size:clamp(2.5rem,10vw,5rem)}
+}
+@media(max-width:480px){
+  .trust-grid,.stats-grid{grid-template-columns:1fr}
+  .f-row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="loader">
+  <div class="ld-cross"></div>
+  <p class="ld-name">LUMINA</p>
+  <p class="ld-sub">Medical Center · Riyadh</p>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="prog"></div>
+<button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MOB NAV -->
+<div class="mob" id="mob">
+  <button id="mobX">✕</button>
+  <a href="#home" onclick="cMob()">Home</a>
+  <a href="#services" onclick="cMob()">Services</a>
+  <a href="#doctors" onclick="cMob()">Doctors</a>
+  <a href="#appointment" onclick="cMob()">Appointment</a>
+  <a href="#location" onclick="cMob()">Location</a>
+  <a href="#contact" onclick="cMob()">Contact</a>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="nav-w">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div class="logo-text">Lumina Medical<small>Center of Excellence · Riyadh</small></div>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#appointment">Appointment</a>
+      <a href="#location">Location</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+    <div class="ham" id="ham"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="mq-wrap"><div class="mq-track" id="mqt"></div></div>
+
+<!-- ══════════════════════
+     HERO
+══════════════════════ -->
+<section class="hero" id="home">
+  <!-- VIDEO BACKGROUND -->
+  <video id="heroBg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">
+    <source src="https://videos.pexels.com/video-files/6823597/6823597-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/5327558/5327558-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    <!-- fallback image if video fails -->
+    <img src="https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Lumina Medical">
+  </video>
+  <!-- image slides hidden when video plays, shown as fallback -->
+  <div class="h-slides" id="hSlides" style="opacity:0;pointer-events:none">
+    <div class="hsl on" style="background-image:url('https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop')"></div>
+    <div class="hsl" style="background-image:url('https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop')"></div>
+    <div class="hsl" style="background-image:url('https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop')"></div>
+    <div class="hsl" style="background-image:url('https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop')"></div>
+  </div>
+  <div class="hero-ov"></div>
+  <div class="hero-ov2"></div>
+  <div class="hero-c">
+    <div class="h-badge"><div class="h-badge-dot"></div><span>Now Accepting New Patients — Riyadh</span></div>
+    <h1 class="h-h1">Your Health,<em>Our Purpose.</em><strong>Lumina Medical</strong></h1>
+    <p class="h-p">World-class specialists. State-of-the-art diagnostics. Compassionate care rooted in over two decades of excellence in Saudi Arabia.</p>
+    <div class="h-btns">
+      <button class="btn-gold" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+      <button class="btn-out" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+    </div>
+  </div>
+  <div class="hero-stats" id="hStats"></div>
+  <div class="hero-scroll"><div class="vl"></div><p>Scroll</p></div>
+  <div class="hero-dots" id="hDots"></div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip"><div class="trust-grid rv" id="trustGrid"></div></div>
+
+<!-- ══════════════════════
+     ABOUT
+══════════════════════ -->
+<section class="sec about-bg" id="about">
+  <div class="inn">
+    <div class="about-grid">
+      <div class="rl">
+        <div class="about-imgs">
+          <div class="about-main">
+            <img src="https://images.pexels.com/photos/3259629/pexels-photo-3259629.jpeg?auto=compress&cs=tinysrgb&w=600&h=750&fit=crop" alt="Lumina Medical" loading="lazy">
+          </div>
+          <div class="about-float">
+            <img src="https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=400&h=320&fit=crop" alt="Lab" loading="lazy">
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-n">24</div>
+            <div class="about-badge-l">Years of Care</div>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <span class="ey">Who We Are</span>
+        <h2 class="h2">Excellence in<br><em>Every Diagnosis</em></h2>
+        <div class="aline"></div>
+        <p style="color:var(--cream3);line-height:2;font-size:.9rem;margin-bottom:1.2rem">Founded in 2000, Lumina Medical Center has become Riyadh's most trusted destination for comprehensive healthcare. Our 200+ specialists operate across 18 departments — from advanced cardiac surgery to precision oncology.</p>
+        <p style="color:var(--cream3);line-height:2;font-size:.9rem;margin-bottom:2rem">We believe every patient deserves not just treatment, but understanding. That's why we pair world-class medicine with a human-first philosophy — from your first consultation to your last follow-up.</p>
+        <div class="about-checks" id="aChecks"></div>
+        <button class="btn-gold">Discover Our Story →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-sec">
+  <div class="stats-bg-img" style="background-image:url('https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=1600&h=600&fit=crop')"></div>
+  <div class="stats-ov"></div>
+  <div class="stats-grid rv" id="statsGrid"></div>
+</div>
+
+<!-- ══════════════════════
+     SERVICES
+══════════════════════ -->
+<section class="sec services-bg" id="services">
+  <div class="inn">
+    <div class="rv" style="text-align:center;margin-bottom:1rem">
+      <span class="ey">What We Offer</span>
+      <h2 class="h2">World-Class <em>Specialties</em></h2>
+      <div class="aline c"></div>
+      <p class="sub" style="margin:0 auto;text-align:center">18 departments. 200+ specialists. One destination for all your healthcare needs.</p>
+    </div>
+    <div class="srv-grid rv" id="srvGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     WHY LUMINA
+══════════════════════ -->
+<section class="sec why-bg" id="why">
+  <div class="inn">
+    <div class="why-grid">
+      <div class="rl">
+        <span class="ey">Why Choose Us</span>
+        <h2 class="h2">Care Beyond<br><em>Expectations</em></h2>
+        <div class="aline"></div>
+        <p style="color:var(--cream3);line-height:2;font-size:.9rem;margin-bottom:.5rem">At Lumina, we don't just treat conditions — we build long-term relationships with our patients. Our commitment to continuous innovation means you always benefit from the latest advances in medical science.</p>
+        <div class="why-feats" id="whyFeats"></div>
+        <button class="btn-gold">Meet Our Specialists →</button>
+      </div>
+      <div class="rr">
+        <div class="why-imgs">
+          <div class="wi-big"><img src="https://images.pexels.com/photos/4386464/pexels-photo-4386464.jpeg?auto=compress&cs=tinysrgb&w=500&h=640&fit=crop" alt="Lumina care" loading="lazy"></div>
+          <div class="wi-sm"><img src="https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=500&h=200&fit=crop" alt="Lab" loading="lazy"></div>
+          <div class="wi-sm"><img src="https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=500&h=200&fit=crop" alt="Hospital" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     DOCTORS
+══════════════════════ -->
+<section class="sec docs-bg" id="doctors">
+  <div class="inn">
+    <div class="rv" style="text-align:center;margin-bottom:1rem">
+      <span class="ey">Our Team</span>
+      <h2 class="h2">Meet the <em>Specialists</em></h2>
+      <div class="aline c"></div>
+      <p class="sub" style="margin:0 auto;text-align:center">Board-certified. Internationally trained. Deeply committed to your wellbeing.</p>
+    </div>
+    <div class="doc-grid rv" id="docGrid"></div>
+    <div style="text-align:center;margin-top:3rem" id="docMoreWrap">
+      <button class="btn-out" id="docMoreBtn" onclick="toggleDocs()">See More Doctors ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     APPOINTMENT
+══════════════════════ -->
+<div class="appt-sec" id="appointment">
+  <div class="appt-bg-img" style="background-image:url('https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg?auto=compress&cs=tinysrgb&w=1600&h=600&fit=crop')"></div>
+  <div class="appt-ov"></div>
+  <div class="appt-grid">
+    <div class="appt-left rv">
+      <span class="ey">Get Started</span>
+      <h2 class="h2">Book Your<br><em>Appointment</em></h2>
+      <div class="aline"></div>
+      <p>Schedule a consultation with any of our 200+ specialists. Same-day appointments available for urgent cases.</p>
+      <div class="appt-features" id="apptFeats"></div>
+    </div>
+    <div class="appt-form rv" id="apptForm">
+      <h3 class="form-title">Request an Appointment</h3>
+      <p class="form-sub">We'll confirm within 2 hours during working days</p>
+      <div class="f-row2">
+        <div class="fg"><label class="fl">First Name</label><input class="fi" id="afn" placeholder="Ahmed"></div>
+        <div class="fg"><label class="fl">Last Name</label><input class="fi" id="aln" placeholder="Al-Rashid"></div>
+      </div>
+      <div class="fg"><label class="fl">Phone Number</label><input class="fi" id="aph" placeholder="+966 50 000 0000"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="aeml" type="email" placeholder="ahmed@email.com"></div>
+      <div class="f-row2">
+        <div class="fg"><label class="fl">Department</label>
+          <select class="fi" style="cursor:pointer">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Oncology</option><option>Dermatology</option><option>Ophthalmology</option>
+            <option>Pediatrics</option><option>General Surgery</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Preferred Date</label><input class="fi" id="adate" type="date"></div>
+      </div>
+      <div class="fg"><label class="fl">Message (Optional)</label><textarea class="fi" style="resize:vertical;min-height:80px" id="amsg" placeholder="Briefly describe your symptoms…"></textarea></div>
+      <button class="appt-submit" onclick="submitAppt()">Confirm Appointment</button>
+    </div>
+    <div class="appt-ok" id="apptOk">
+      <div style="font-size:3rem;margin-bottom:1rem">✚</div>
+      Thank you, your appointment request has been received.<br>We'll contact you within 2 hours.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     TESTIMONIALS
+══════════════════════ -->
+<section class="sec test-bg" id="testimonials">
+  <div class="inn">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:1rem">
+      <div>
+        <span class="ey">Patient Stories</span>
+        <h2 class="h2">Lives We've <em>Changed</em></h2>
+        <div class="aline"></div>
+      </div>
+      <div class="test-nav">
+        <button class="tnav" id="tPrev">‹</button>
+        <button class="tnav" id="tNext">›</button>
+      </div>
+    </div>
+    <div class="test-slider">
+      <div class="test-track" id="testTrack"></div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" id="testMoreWrap">
+      <button class="btn-out" id="testMoreBtn" onclick="toggleTests()">See More Stories ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     FAQ
+══════════════════════ -->
+<section class="sec faq-bg" id="faq">
+  <div class="inn">
+    <div class="rv" style="text-align:center;margin-bottom:1rem">
+      <span class="ey">Common Questions</span>
+      <h2 class="h2">We Have <em>Answers</em></h2>
+      <div class="aline c"></div>
+    </div>
+    <div class="faq-grid">
+      <div class="rl">
+        <div class="faq-img">
+          <img src="https://images.pexels.com/photos/3259629/pexels-photo-3259629.jpeg?auto=compress&cs=tinysrgb&w=600&h=750&fit=crop" alt="FAQ" loading="lazy">
+          <div class="faq-img-badge">
+            <div class="fib-n">4.9★</div>
+            <div class="fib-l">Patient Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════
+     LOCATION
+══════════════════════ -->
+<section class="sec loc-bg" id="location">
+  <div class="inn">
+    <div class="rv" style="margin-bottom:4rem">
+      <span class="ey">Find Us</span>
+      <h2 class="h2">We're Located in <em>Riyadh</em></h2>
+      <div class="aline"></div>
+    </div>
+    <div class="loc-grid">
+      <div class="rl">
+        <div class="map-box">
+          <div class="map-img">
+            <img src="https://images.pexels.com/photos/668300/pexels-photo-668300.jpeg?auto=compress&cs=tinysrgb&w=700&h=380&fit=crop" alt="Lumina Medical Center Building" loading="lazy">
+          </div>
+          <div class="map-info">
+            <div class="loc-items" id="locItems"></div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:1.5rem;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);border-bottom:1px solid var(--border);padding-bottom:3px">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="loc-right" id="locCards"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec" id="contact">
+  <div class="cta-bg-img" style="background-image:url('https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=1600&h=600&fit=crop')"></div>
+  <div class="cta-ov"></div>
+  <div class="cta-in rv">
+    <span class="ey" style="justify-content:center;display:block">Take the First Step</span>
+    <h2 class="cta-h">Your Journey to<br><em>Better Health Starts Here</em></h2>
+    <p class="cta-p">Join over 150,000 patients who trust Lumina Medical Center with their most important asset — their health.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-gold" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+      <button class="btn-out">Call +966 11 200 8800</button>
+    </div>
+    <h3 style="font-family:var(--dis);font-size:1.2rem;font-weight:300;color:var(--cream3);margin-top:3rem;margin-bottom:.8rem">Subscribe for Health Tips</h3>
+    <div class="nl-form">
+      <input class="nl-input" id="nlEmail" placeholder="your@email.com" type="email">
+      <button class="nl-btn" onclick="nlSub()">Subscribe</button>
+    </div>
+    <p id="nlOk" style="display:none;margin-top:1rem;font-size:.82rem;color:var(--teal2)">✓ Thank you! First health tip arriving soon.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="f-brand">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:1.1rem">✚</div>
+        <span style="font-family:var(--dis);font-size:1.3rem;color:var(--white);letter-spacing:.06em">Lumina Medical</span>
+      </div>
+      <p class="f-desc">Riyadh's center of medical excellence since 2000. 200+ specialists. 18 departments. One mission: your health.</p>
+      <div class="f-socs" id="fSocs"></div>
+    </div>
+    <div>
+      <p class="fc-t">Navigate</p>
+      <ul class="fc-ul">
+        <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li><li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#appointment">Appointment</a></li><li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fc-t">Departments</p>
+      <ul class="fc-ul">
+        <li><a href="#">Cardiology</a></li><li><a href="#">Neurology</a></li>
+        <li><a href="#">Orthopedics</a></li><li><a href="#">Oncology</a></li>
+        <li><a href="#">Pediatrics</a></li><li><a href="#">Dermatology</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fc-t">Contact</p>
+      <ul class="fc-ul">
+        <li><a href="#">King Fahd Road, Riyadh</a></li>
+        <li><a href="#">+966 11 200 8800</a></li>
+        <li><a href="#">info@luminamedical.sa</a></li>
+        <li><a href="#">Sat–Thu 7am–10pm</a></li>
+        <li><a href="#">Emergency: 24/7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2026 Lumina Medical Center. All rights reserved. — Riyadh, Saudi Arabia</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">Accessibility</a></span>
+  </div>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),1600));
+
+// HERO VIDEO — if video fails to load, show image slides as fallback
+(function(){
+  const vid=document.getElementById('heroBg');
+  const slides=document.getElementById('hSlides');
+  if(!vid)return;
+  vid.addEventListener('error',()=>{slides.style.opacity='1';slides.style.pointerEvents='auto';vid.style.display='none';});
+  // also check: if video can't play after 4s, fall back
+  setTimeout(()=>{
+    if(vid.readyState<2){slides.style.opacity='1';slides.style.pointerEvents='auto';vid.style.display='none';}
+  },4000);
+})();
+
+// MARQUEE
+const mqItems=['Cardiology','Neurology','Orthopedics','Oncology','Pediatrics','Dermatology','Ophthalmology','General Surgery','Emergency Care','Radiology','Open 7 Days','24/7 Emergency','200+ Specialists','Est. 2000'];
+const mqT=document.getElementById('mqt');
+const mqH=mqItems.map(t=>`<span>${t}</span><span class="sep">✦</span>`).join('');
+mqT.innerHTML=mqH+mqH;
+
+// SCROLL
+window.addEventListener('scroll',()=>{
+  const p=scrollY/(document.body.scrollHeight-innerHeight)*100;
+  document.getElementById('prog').style.width=p+'%';
+  document.getElementById('btt').classList.toggle('show',scrollY>600);
+  document.getElementById('hdr').classList.toggle('sc',scrollY>80);
+});
+
+// MOB NAV
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mob').classList.add('open'));
+document.getElementById('mobX').addEventListener('click',cMob);
+function cMob(){document.getElementById('mob').classList.remove('open')}
+
+// HERO SLIDER
+let hi=0;
+const slides=document.querySelectorAll('.hsl');
+const dotsW=document.getElementById('hDots');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='hd'+(i===0?' on':'');
+  d.onclick=()=>goSl(i);
+  dotsW.appendChild(d);
+});
+function goSl(n){
+  slides[hi].classList.remove('on');
+  document.querySelectorAll('.hd')[hi].classList.remove('on');
+  hi=(n+slides.length)%slides.length;
+  slides[hi].classList.add('on');
+  document.querySelectorAll('.hd')[hi].classList.add('on');
+}
+setInterval(()=>goSl(hi+1),7000);
+
+// HERO BOTTOM STATS
+document.getElementById('hStats').innerHTML=[
+  {n:'150K+',l:'Patients Treated'},
+  {n:'200+',l:'Specialists'},
+  {n:'18',l:'Departments'},
+  {n:'24/7',l:'Emergency Care'},
+  {n:'24',l:'Years of Excellence'},
+].map(s=>`<div class="hstat"><div class="hstat-n">${s.n}</div><div class="hstat-l">${s.l}</div></div>`).join('');
+
+// TRUST STRIP
+document.getElementById('trustGrid').innerHTML=[
+  {i:'🏥',n:'JCI Accredited',d:'Gold standard in healthcare'},
+  {i:'🔬',n:'Advanced Labs',d:'In-house diagnostics in 2 hours'},
+  {i:'🌍',n:'International Team',d:'Specialists from 32 countries'},
+  {i:'📱',n:'Digital Health',d:'Telemedicine & app consultations'},
+  {i:'🛡️',n:'Insurance Accepted',d:'All major Saudi providers'},
+].map((t,i)=>`<div class="ti rv-child" style="transition-delay:${i*0.08}s"><div class="ti-ic">${t.i}</div><p class="ti-name">${t.n}</p><p class="ti-desc">${t.d}</p></div>`).join('');
+
+// ABOUT CHECKS
+document.getElementById('aChecks').innerHTML=[
+  'JCI & Saudi MOH Accredited since 2004',
+  'On-site MRI, CT Scan & Nuclear Medicine',
+  'Dedicated ICU & Cardiac Care Unit',
+  'Multilingual staff — Arabic, English, Urdu, Filipino',
+].map(c=>`<div class="ack"><div class="ack-ic">✓</div><span class="ack-t">${c}</span></div>`).join('');
+
+// STATS COUNTER
+let counted=false;
+function runCounters(){
+  if(counted)return;counted=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const tgt=+el.dataset.count,dur=2400,s=performance.now();
+    (function f(now){
+      const p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,3);
+      const val=Math.round(e*tgt);
+      const suffix=el.dataset.suffix||'';
+      el.textContent=val+suffix;
+      if(p<1)requestAnimationFrame(f);
+    })(performance.now());
+  });
+}
+document.getElementById('statsGrid').innerHTML=[
+  {n:150000,s:'+',l:'Patients Treated',i:'👥'},
+  {n:200,s:'+',l:'Medical Specialists',i:'🩺'},
+  {n:98,s:'%',l:'Patient Satisfaction',i:'⭐'},
+  {n:24,s:'',l:'Years of Excellence',i:'🏆'},
+].map((st,i)=>`
+<div class="stat rv-child" style="transition-delay:${i*0.12}s">
+  <span class="stat-n" data-count="${st.n}" data-suffix="${st.s}">0</span>
+  <span class="stat-l">${st.l}</span>
+  <span class="stat-icon">${st.i}</span>
+</div>`).join('');
+
+// SERVICES
+document.getElementById('srvGrid').innerHTML=[
+  {i:'❤️',n:'Cardiology',d:'Interventional cardiology, electrophysiology, heart failure management and preventive cardiac care.'},
+  {i:'🧠',n:'Neurology & Neurosurgery',d:'Stroke treatment, epilepsy management, brain tumor surgery and spinal cord procedures.'},
+  {i:'🦴',n:'Orthopedics',d:'Joint replacement, sports injuries, spine surgery and advanced rehabilitation programs.'},
+  {i:'🎗️',n:'Oncology',d:'Medical, surgical and radiation oncology with a dedicated tumor board and palliative care team.'},
+  {i:'👁️',n:'Ophthalmology',d:'LASIK, cataract surgery, retinal treatments and pediatric eye care.'},
+  {i:'🧬',n:'Dermatology',d:'Medical and cosmetic dermatology, laser treatments, Mohs surgery and phototherapy.'},
+  {i:'👶',n:'Pediatrics',d:'Neonatal intensive care, pediatric surgery, developmental medicine and childhood vaccinations.'},
+  {i:'🫁',n:'Pulmonology',d:'Asthma, COPD, sleep disorders, bronchoscopy and advanced respiratory care.'},
+].map((s,i)=>`
+<div class="srv rv-child" style="transition-delay:${(i%4)*0.1}s">
+  <span class="srv-num">${String(i+1).padStart(2,'0')}</span>
+  <span class="srv-ic">${s.i}</span>
+  <h3 class="srv-name">${s.n}</h3>
+  <p class="srv-desc">${s.d}</p>
+  <span class="srv-link">Learn More →</span>
+</div>`).join('');
+
+// WHY FEATURES
+document.getElementById('whyFeats').innerHTML=[
+  {i:'🏆',t:'JCI Gold Accreditation',d:'The highest international standard for hospital quality and patient safety, renewed every 3 years.'},
+  {i:'⚡',t:'Same-Day Results',d:'Full diagnostic imaging and lab results delivered within hours, not days.'},
+  {i:'🌙',t:'24/7 Emergency Response',d:'Our ER team is staffed round the clock with critical care specialists always on duty.'},
+  {i:'💊',t:'Integrated Pharmacy',d:'In-hospital pharmacy with same-visit prescription fulfillment and medication counselling.'},
+].map(f=>`
+<div class="wf">
+  <span class="wf-ic">${f.i}</span>
+  <div><p class="wf-t">${f.t}</p><p class="wf-d">${f.d}</p></div>
+</div>`).join('');
+
+// DOCTORS — 8 total, first 4 visible
+const ALL_DOCS=[
+  {img:'https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Cardiology',name:'Dr. Khalid Al-Zahrani',role:'Chief of Cardiology',bio:'Harvard-trained interventional cardiologist. 22 years performing complex coronary procedures.'},
+  {img:'https://images.pexels.com/photos/5407206/pexels-photo-5407206.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Neurosurgery',name:'Dr. Sarah Al-Muqrin',role:'Head of Neurosurgery',bio:'Johns Hopkins neurosurgeon specialising in minimally invasive brain and spinal procedures.'},
+  {img:'https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Oncology',name:'Dr. James Whitmore',role:'Director of Oncology',bio:'Pioneer in targeted therapy and immunotherapy for solid tumors. 400+ publications.'},
+  {img:'https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Orthopedics',name:'Dr. Nadia Osman',role:'Senior Orthopedic Surgeon',bio:'Specialist in robotic joint replacement and ACL reconstruction for elite athletes.'},
+  {img:'https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Dermatology',name:'Dr. Layla Al-Harbi',role:'Head of Dermatology',bio:'Award-winning dermatologist with expertise in laser therapy and skin cancer detection. 14 years experience.'},
+  {img:'https://images.pexels.com/photos/4225880/pexels-photo-4225880.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Ophthalmology',name:'Dr. Ahmed Qureshi',role:'Lead Ophthalmologist',bio:'LASIK pioneer and retinal specialist trained at Moorfields Eye Hospital, London. 20 years in practice.'},
+  {img:'https://images.pexels.com/photos/5998474/pexels-photo-5998474.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Pediatrics',name:'Dr. Mona Al-Dosari',role:'Chief of Pediatrics',bio:'Pediatric specialist committed to child development, neonatal care and childhood disease management.'},
+  {img:'https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=400&h=550&fit=crop',sp:'Pulmonology',name:'Dr. Rayan Farouq',role:'Senior Pulmonologist',bio:'Expert in complex respiratory conditions, bronchoscopy and sleep-disordered breathing. 17 years experience.'},
+];
+let docsExpanded=false;
+function renderDocs(all){
+  const list=all?ALL_DOCS:ALL_DOCS.slice(0,4);
+  document.getElementById('docGrid').innerHTML=list.map((d,i)=>`
+<div class="doc-card rv-child" style="transition-delay:${(i%4)*0.1}s">
+  <div class="doc-img">
+    <img src="${d.img}" alt="${d.name}" loading="lazy">
+    <div class="doc-spec"><span class="doc-sp-tag">${d.sp}</span></div>
+  </div>
+  <div class="doc-body">
+    <p class="doc-name">${d.name}</p>
+    <p class="doc-role">${d.role}</p>
+    <p class="doc-bio">${d.bio}</p>
+    <div class="doc-socials">
+      <a class="dsoc" href="#">in</a>
+      <a class="dsoc" href="#">✉</a>
+      <a class="dsoc" href="#">📋</a>
+    </div>
+  </div>
+</div>`).join('');
+  // animate new cards in
+  setTimeout(()=>{
+    document.querySelectorAll('#docGrid .rv-child').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('vis'),i*90);
+    });
+  },30);
+}
+renderDocs(false);
+function toggleDocs(){
+  docsExpanded=!docsExpanded;
+  renderDocs(docsExpanded);
+  document.getElementById('docMoreBtn').textContent=docsExpanded?'Show Less ↑':'See More Doctors ↓';
+}
+
+// APPOINTMENT FEATURES
+document.getElementById('apptFeats').innerHTML=[
+  'Confirmation within 2 business hours',
+  'Available 7 days a week, 7am–10pm',
+  'Emergency walk-ins accepted 24/7',
+  'Telemedicine available for follow-ups',
+].map(f=>`<div class="af"><div class="af-dot"></div><span>${f}</span></div>`).join('');
+
+function submitAppt(){
+  if(!document.getElementById('aeml').value.trim()){alert('Please enter your email.');return;}
+  document.getElementById('apptForm').style.display='none';
+  document.getElementById('apptOk').style.display='block';
+}
+
+// TESTIMONIALS — 9 total, first 6 in slider, 3 more on "See More"
+const ALL_TESTS=[
+  {stars:5,text:'After my cardiac bypass at Lumina, I was back home in 5 days. The care I received — from Dr. Al-Zahrani and every single nurse — was exceptional. I cannot recommend them enough.',name:'Abdullah Al-Otaibi',src:'Patient · Cardiology Department',img:'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'I flew from Dubai specifically for Lumina\'s oncology team. Dr. Whitmore and his team gave me a treatment plan no one else had. Two years later, I am in complete remission.',name:'Fatima Al-Rashid',src:'Patient · Oncology Department',img:'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'My son was diagnosed with a rare neurological condition at age 4. Dr. Al-Muqrin operated within 48 hours and today he runs, jumps and laughs like any other child.',name:'Omar & Hessa Al-Ghamdi',src:'Patient Family · Pediatric Neurology',img:'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'I had been in chronic knee pain for 11 years. Dr. Osman performed a robotic replacement and after 3 months of physio, I completed a 10K run. Life-changing.',name:'Reem Al-Shaikh',src:'Patient · Orthopedics Department',img:'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'Every staff member at Lumina — from the reception to the ICU — made us feel like family during the hardest week of our lives. The level of professionalism is unmatched.',name:'Tariq Al-Mansouri',src:'Patient Family · ICU Department',img:'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'I visited Lumina for a full executive health check. The speed, accuracy and the way Dr. Al-Zahrani personally walked me through every result — that is medicine done right.',name:'Noura Al-Dossary',src:'Patient · Executive Health Programme',img:'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'The dermatology team identified my skin condition within minutes. Dr. Al-Harbi\'s knowledge and patience are unlike anything I\'ve experienced. My skin has completely transformed.',name:'Lina Al-Shalaan',src:'Patient · Dermatology Department',img:'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'I was nervous about LASIK surgery but Dr. Qureshi\'s team made every step feel safe and clear. The procedure took 15 minutes and I had perfect vision by the next morning.',name:'Majed Al-Sulami',src:'Patient · Ophthalmology Department',img:'https://images.pexels.com/photos/428364/pexels-photo-428364.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+  {stars:5,text:'My daughter was treated for asthma by Dr. Farouq. His care plan was thorough, compassionate and effective. She hasn\'t had a serious episode in over 18 months.',name:'Hessa Al-Mutairi',src:'Patient Family · Pulmonology Department',img:'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'},
+];
+let testsExpanded=false;
+let tIdx=0;
+const tTrack=document.getElementById('testTrack');
+
+function renderTests(all){
+  const list=all?ALL_TESTS:ALL_TESTS.slice(0,6);
+  tTrack.innerHTML=list.map(t=>`
+<div class="test-card">
+  <span class="test-qs">"</span>
+  <div class="test-stars">${'★'.repeat(t.stars)}</div>
+  <p class="test-text">"${t.text}"</p>
+  <div class="test-auth">
+    <div class="test-av"><img src="${t.img}" alt="${t.name}" loading="lazy"></div>
+    <div><p class="test-name">${t.name}</p><p class="test-src">${t.src}</p></div>
+  </div>
+</div>`).join('');
+  tIdx=0;
+  moveTSlider();
+}
+renderTests(false);
+
+function moveTSlider(){
+  const cards=tTrack.querySelectorAll('.test-card');
+  if(!cards.length)return;
+  const w=cards[0].offsetWidth+24;
+  tTrack.style.transform=`translateX(-${tIdx*w}px)`;
+}
+function toggleTests(){
+  testsExpanded=!testsExpanded;
+  renderTests(testsExpanded);
+  document.getElementById('testMoreBtn').textContent=testsExpanded?'Show Less ↑':'See More Stories ↓';
+}
+document.getElementById('tNext').addEventListener('click',()=>{
+  const total=testsExpanded?ALL_TESTS.length:6;
+  tIdx=Math.min(tIdx+1,total-3);moveTSlider();
+});
+document.getElementById('tPrev').addEventListener('click',()=>{tIdx=Math.max(tIdx-1,0);moveTSlider()});
+
+// FAQ
+document.getElementById('faqList').innerHTML=[
+  {q:'Do I need a referral to see a specialist?',a:'No referral is needed for most of our specialists. You can book directly through our website, app or by calling +966 11 200 8800. Some insurance plans may require a GP referral — please check with your provider.'},
+  {q:'Which insurance companies does Lumina accept?',a:'We accept all major Saudi Arabian insurance providers including Bupa Arabia, Tawuniya, MedGulf, AXA Cooperative and all CCHI-approved plans. International coverage is also available.'},
+  {q:'How do I get my test results?',a:'Results are available through our patient portal app within 2–4 hours for standard labs, and same day for most imaging. Your doctor will also call you to discuss findings for critical results.'},
+  {q:'Is emergency care available 24/7?',a:'Yes. Our Emergency Department operates around the clock, 365 days a year, with dedicated trauma bays, cardiac catheterisation labs and a full ICU team always on duty.'},
+  {q:'Can I request a telemedicine consultation?',a:'Absolutely. We offer video consultations for follow-up appointments, prescription renewals, and second opinions through our Lumina Health app, available on iOS and Android.'},
+  {q:'Do you offer executive health screening packages?',a:'Yes, our Executive Health Programme includes a full-day comprehensive screening — blood panel, cardiac stress test, full imaging, cancer markers and a 1-hour consultation with a physician.'},
+].map((f,i)=>`
+<div class="faq-item" id="faq${i}">
+  <div class="faq-q" onclick="toggleFAQ(${i})">
+    <span class="faq-qt">${f.q}</span>
+    <div class="faq-ic">+</div>
+  </div>
+  <div class="faq-a"><p class="faq-at">${f.a}</p></div>
+</div>`).join('');
+
+function toggleFAQ(i){
+  const item=document.getElementById('faq'+i);
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// LOCATION
+document.getElementById('locItems').innerHTML=[
+  {i:'📍',l:'Address',v:'King Fahd Road, Al Olaya District, Riyadh 12241, Saudi Arabia'},
+  {i:'🚗',l:'Parking',v:'Free covered parking — 400 spaces, Entrance B'},
+  {i:'🚇',l:'Metro',v:'Riyadh Metro Line 3 — Olaya Station (5 min walk)'},
+].map(l=>`<div class="loc-item"><div class="loc-ic">${l.i}</div><div><p class="loc-lbl">${l.l}</p><p class="loc-val">${l.v}</p></div></div>`).join('');
+
+document.getElementById('locCards').innerHTML=[
+  {i:'📞',t:'Main Reception',d:'+966 11 200 8800\nSat–Thu 7:00am – 10:00pm'},
+  {i:'🚨',t:'Emergency Hotline',d:'+966 11 200 9911\nOpen 24 hours, 7 days'},
+  {i:'✉️',t:'Email Us',d:'info@luminamedical.sa\nResponse within 24 hours'},
+  {i:'🕐',t:'Opening Hours',d:'Saturday–Thursday: 7am–10pm\nFriday: 10am–8pm · Emergency: 24/7'},
+].map(c=>`<div class="lc"><span class="lc-ic">${c.i}</span><div><p class="lc-t">${c.t}</p><p class="lc-d">${c.d.replace('\n','<br>')}</p></div></div>`).join('');
+
+// FOOTER SOCIALS
+document.getElementById('fSocs').innerHTML=['in','f','𝕏','📸','▶'].map(s=>`<a href="#" class="fsoc">${s}</a>`).join('');
+
+// NEWSLETTER
+function nlSub(){
+  const e=document.getElementById('nlEmail').value.trim();
+  if(!e){alert('Please enter your email.');return;}
+  document.getElementById('nlOk').style.display='block';
+  document.getElementById('nlEmail').value='';
+}
+
+// SCROLL REVEAL with stagger
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('vis');
+    if(e.target.closest('.stats-sec'))runCounters();
+    // stagger children inside revealed containers
+    const kids=e.target.querySelectorAll('.rv-child:not(.vis)');
+    kids.forEach((kid,i)=>{
+      setTimeout(()=>kid.classList.add('vis'),i*100+80);
+    });
+  }
+}),{threshold:.06});
+document.querySelectorAll('.rv,.rl,.rr,.rs').forEach(el=>obs.observe(el));
+
+// also observe individual rv-child elements that may be outside rv containers
+const obsChild=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) e.target.classList.add('vis');
+}),{threshold:.08});
+document.querySelectorAll('.rv-child').forEach(el=>obsChild.observe(el));
+
+// PARALLAX on hero badges
+window.addEventListener('scroll',()=>{
+  const y=scrollY;
+  const heroC=document.querySelector('.hero-c');
+  if(heroC && y<window.innerHeight){
+    heroC.style.transform=`translateY(${y*.25}px)`;
+  }
+});
+
+// CURSOR GLOW EFFECT
+const glow=document.createElement('div');
+glow.style.cssText='position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:0;transition:opacity .3s;background:radial-gradient(circle,rgba(26,158,143,.06) 0%,transparent 70%);transform:translate(-50%,-50%)';
+document.body.appendChild(glow);
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1'});
+document.addEventListener('mouseleave',()=>glow.style.opacity='0');
+
+// SERVICE CARD COUNT-UP on hover
+document.querySelectorAll('.srv').forEach(card=>{
+  card.addEventListener('mouseenter',()=>{
+    card.style.transition='transform .4s,box-shadow .4s';
+  });
+});
+</script>
+</body>
+</html>
+
+</body></html>
